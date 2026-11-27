@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useRouter } from "next/navigation";
 
@@ -12,6 +12,33 @@ export default function ContactPage() {
   const [institution, setInstitution] = useState("");
   const [bio, setBio] = useState("");
   const [loading, setLoading] = useState(false);
+  const [profileId, setProfileId] = useState<string | null>(null);
+  const [website_url, setWebsiteUrl] = useState("");
+
+  useEffect(() => {
+  loadExistingProfile();
+}, []);
+
+async function loadExistingProfile() {
+  const { data: userData } = await supabase.auth.getUser();
+
+  if (!userData.user) return;
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("owner_id", userData.user.id)
+    .maybeSingle();
+
+  if (profile) {
+    setProfileId(profile.id);
+    setName(profile.name || "");
+    setField(profile.field || "");
+    setInstitution(profile.institution || "");
+    setBio(profile.bio || "");
+    setWebsiteUrl(profile.website_url || "");
+  }
+}
 
   async function handleSubmit(e: any) {
     e.preventDefault();
@@ -46,16 +73,36 @@ if (!userId) {
 }
 
     // ✅ Update profile
-    const { error } = await supabase
-  .from("profiles")
-  .upsert({
-    owner_id: userId,
-    name,
-    field,
-    institution,
-    bio,
-    status: "pending",
-  });
+    let error;
+
+if (profileId) {
+  const result = await supabase
+    .from("profiles")
+    .update({
+      name,
+      field,
+      institution,
+      bio,
+      website_url,
+    })
+    .eq("id", profileId);
+
+  error = result.error;
+} else {
+  const result = await supabase
+    .from("profiles")
+    .insert({
+      owner_id: userId,
+      name,
+      field,
+      institution,
+      bio,
+      website_url,
+      status: "pending",
+    });
+
+  error = result.error;
+}
 
     if (error) {
       console.error(error);
@@ -98,6 +145,12 @@ if (!userId) {
           value={institution}
           onChange={(e) => setInstitution(e.target.value)}
         />
+        <input
+  placeholder="Website, LinkedIn, Google Scholar, ORCID, GitHub..."
+  className="w-full border p-3 rounded"
+  value={website_url}
+  onChange={(e) => setWebsiteUrl(e.target.value)}
+/>
 
         <textarea
           placeholder="Short Bio"

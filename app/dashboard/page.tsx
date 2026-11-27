@@ -83,6 +83,20 @@ export default function DashboardPage() {
         <p>
           <strong>Bio:</strong> {profile.bio}
         </p>
+        
+        {profile.website_url && (
+  <p>
+    <strong>Website:</strong>{" "}
+    <a
+      href={profile.website_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-blue-600 underline"
+    >
+      {profile.website_url}
+    </a>
+  </p>
+)}
 
         <button
           onClick={() => router.push("/contact")}
