@@ -131,6 +131,19 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
             <p className="text-sm">
               <strong>Research:</strong> {profile.bio}
             </p>
+            {profile.website_url && (
+  <p className="text-sm">
+    <strong>Website:</strong>{" "}
+    <a
+      href={profile.website_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-blue-600 underline"
+    >
+      Visit Profile
+    </a>
+  </p>
+)}
 
             {profile.publications && (
               <p className="text-sm">
