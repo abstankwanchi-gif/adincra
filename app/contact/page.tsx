@@ -14,6 +14,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [website_url, setWebsiteUrl] = useState("");
+  const [publications, setPublications] = useState("");
 
   useEffect(() => {
   loadExistingProfile();
@@ -37,6 +38,7 @@ async function loadExistingProfile() {
     setInstitution(profile.institution || "");
     setBio(profile.bio || "");
     setWebsiteUrl(profile.website_url || "");
+    setPublications(profile.publications || "");
   }
 }
 
@@ -100,6 +102,7 @@ if (profileId) {
       institution,
       bio,
       website_url,
+      publications,
     })
     .eq("id", profileId);
 
@@ -114,6 +117,7 @@ if (profileId) {
       institution,
       bio,
       website_url,
+      publications,
       status: "pending",
     });
 
@@ -168,6 +172,12 @@ if (profileId) {
   onChange={(e) => setWebsiteUrl(e.target.value)}
 />
 
+        <textarea
+  placeholder="Publications (one per line)"
+  className="w-full border p-3 rounded"
+  value={publications}
+  onChange={(e) => setPublications(e.target.value)}
+/>
         <textarea
           placeholder="Short Bio"
           className="w-full border p-3 rounded"
