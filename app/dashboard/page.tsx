@@ -60,11 +60,18 @@ export default function DashboardPage() {
       </button>
     </div>
 
-    {loading && <p>Loading profile...</p>}
+        {!loading && !profile && (
+  <div className="space-y-4">
+    <p>No profile found. Please complete your profile.</p>
 
-    {!loading && !profile && (
-      <p>No profile found. Please contact admin or create one.</p>
-    )}
+    <button
+      onClick={() => router.push("/contact")}
+      className="bg-black text-white px-4 py-2 rounded"
+    >
+      Create Profile
+    </button>
+  </div>
+)}
 
     {!loading && profile && (
       <div className="p-6 border rounded-2xl shadow-sm bg-white space-y-4">
