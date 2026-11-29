@@ -72,6 +72,22 @@ if (!userId) {
   return;
 }
 
+const { data: existingUser } = await supabase
+  .from("users")
+  .select("id")
+  .eq("id", userId)
+  .maybeSingle();
+
+if (!existingUser) {
+  await supabase
+    .from("users")
+    .insert({
+      id: userId,
+      email: userData.user?.email,
+      role: "user",
+    });
+}
+
     // ✅ Update profile
     let error;
 

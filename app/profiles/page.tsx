@@ -129,7 +129,7 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
             </p>
 
             <p className="text-sm">
-              <strong>Research:</strong> {profile.bio}
+              <strong>Bio:</strong> {profile.bio}
             </p>
             {profile.website_url && (
   <p className="text-sm">

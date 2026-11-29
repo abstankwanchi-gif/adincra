@@ -2,15 +2,29 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { supabase } from "../../lib/supabaseClient";
 
 export default function AuthCallback() {
   const router = useRouter();
 
   useEffect(() => {
-    // Let Supabase automatically detect session from URL hash
-    setTimeout(() => {
+    async function handleCallback() {
+      const { data: userData } = await supabase.auth.getUser();
+
+      if (userData.user) {
+        await supabase
+          .from("users")
+          .upsert({
+            id: userData.user.id,
+            email: userData.user.email,
+            role: "user",
+          });
+      }
+
       router.push("/contact");
-    }, 500);
+    }
+
+    handleCallback();
   }, [router]);
 
   return (
