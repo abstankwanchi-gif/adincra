@@ -146,10 +146,19 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
 )}
 
             {profile.publications && (
-              <p className="text-sm">
-                <strong>Publications:</strong> {profile.publications}
-              </p>
-            )}
+  <div className="text-sm">
+    <strong>Publications:</strong>
+
+    <ul className="list-disc ml-5 mt-2">
+      {profile.publications
+        .split("\n")
+        .filter((item: string) => item.trim() !== "")
+        .map((item: string, i: number) => (
+          <li key={i}>{item}</li>
+        ))}
+    </ul>
+  </div>
+)}
 
           </div>
         ))}
