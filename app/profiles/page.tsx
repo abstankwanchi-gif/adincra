@@ -132,20 +132,8 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
             <p className="text-sm">
               <strong>Bio:</strong> {profile.bio}
             </p>
-            {profile.website_url && (
-  <p className="text-sm">
-    <strong>External Profile:</strong>{" "}
-    <a
-      href={profile.website_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-600 underline"
-    >
-      Visit External Site
-    </a>
-  </p>
-)}
 
+            
   {profile.publications && (
   <div className="text-sm">
     <strong>Publications:</strong>{" "}
@@ -165,6 +153,20 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
       View Full Profile
     </Link>
   </div>
+)}
+
+{profile.website_url && (
+  <p className="text-sm">
+    <strong>External Profile:</strong>{" "}
+    <a
+      href={profile.website_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-blue-600 underline"
+    >
+      Visit External Site
+    </a>
+  </p>
 )}
 
           </div>
