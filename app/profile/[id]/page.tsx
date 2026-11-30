@@ -34,6 +34,12 @@ const id = params.id as string;
         {profile.name}
       </h1>
 
+      {profile.adinkra_symbol && (
+  <p className="text-yellow-600 font-semibold text-lg">
+    {profile.adinkra_symbol} Scholar
+  </p>
+)}
+
       <p>
         <strong>Field:</strong> {profile.field}
       </p>
@@ -46,6 +52,21 @@ const id = params.id as string;
         <strong>Bio:</strong> {profile.bio}
       </p>
 
+            {profile.publications && (
+        <div>
+          <strong>Publications</strong>
+
+          <ul className="list-disc ml-6 mt-2">
+            {profile.publications
+              .split("\n")
+              .filter((item: string) => item.trim() !== "")
+              .map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
+          </ul>
+        </div>
+      )}
+      
       {profile.website_url && (
         <p>
           <strong>External Profile:</strong>{" "}
@@ -60,20 +81,6 @@ const id = params.id as string;
         </p>
       )}
 
-      {profile.publications && (
-        <div>
-          <strong>Publications</strong>
-
-          <ul className="list-disc ml-6 mt-2">
-            {profile.publications
-              .split("\n")
-              .filter((item: string) => item.trim() !== "")
-              .map((item: string, i: number) => (
-                <li key={i}>{item}</li>
-              ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 }

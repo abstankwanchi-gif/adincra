@@ -15,6 +15,7 @@ export default function ContactPage() {
   const [profileId, setProfileId] = useState<string | null>(null);
   const [website_url, setWebsiteUrl] = useState("");
   const [publications, setPublications] = useState("");
+  const [adinkra_symbol, setAdinkraSymbol] = useState("");
 
   useEffect(() => {
   loadExistingProfile();
@@ -35,6 +36,7 @@ async function loadExistingProfile() {
     setProfileId(profile.id);
     setName(profile.name || "");
     setField(profile.field || "");
+    setAdinkraSymbol(profile.adinkra_symbol || "");
     setInstitution(profile.institution || "");
     setBio(profile.bio || "");
     setWebsiteUrl(profile.website_url || "");
@@ -99,6 +101,7 @@ if (profileId) {
     .update({
       name,
       field,
+      adinkra_symbol,
       institution,
       bio,
       website_url,
@@ -114,6 +117,7 @@ if (profileId) {
       owner_id: userId,
       name,
       field,
+      adinkra_symbol,
       institution,
       bio,
       website_url,
@@ -158,6 +162,46 @@ if (profileId) {
           value={field}
           onChange={(e) => setField(e.target.value)}
         />
+
+        <select
+  className="w-full border p-3 rounded"
+  value={adinkra_symbol}
+  onChange={(e) => setAdinkraSymbol(e.target.value)}
+>
+  <option value="">Select Knowledge Domain</option>
+
+  <option value="Sankofa">Sankofa Domain</option>
+
+  <option value="Akofena">Akofena Domain</option>
+
+  <option value="Nkyimu">Nkyimu Domain</option>
+
+  <option value="Akoma">Akoma Domain</option>
+
+  <option value="Nkonsonkonson">Nkonsonkonson Domain</option>
+
+  <option value="Dame-Dame">Dame-Dame Domain</option>
+
+  <option value="Hwe Mu Dua">Hwe Mu Dua Domain</option>
+
+  <option value="Donno">Donno Domain</option>
+
+  <option value="Nkyinkyim">Nkyinkyim Domain</option>
+
+  <option value="Asase Ye Duru">Asase Ye Duru Domain</option>
+
+  <option value="Mpatapo">Mpatapo Domain</option>
+
+  <option value="Nyansapo">Nyansapo Domain</option>
+
+  <option value="Nserewa">Nserewa Domain</option>
+
+  <option value="Nsoromma">Nsoromma Domain</option>
+
+  <option value="Adinkrahene">Adinkrahene Domain</option>
+
+  <option value="Ananse Ntontan">Ananse Ntontan Domain</option>
+</select>
 
         <input
           placeholder="Institution"
