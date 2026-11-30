@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
+import Link from "next/link";
 
 export default function ProfilesPage() {
   const [selectedField, setSelectedField] = useState("");
@@ -133,30 +134,36 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
             </p>
             {profile.website_url && (
   <p className="text-sm">
-    <strong>Website:</strong>{" "}
+    <strong>External Profile:</strong>{" "}
     <a
       href={profile.website_url}
       target="_blank"
       rel="noopener noreferrer"
       className="text-blue-600 underline"
     >
-      Visit Profile
+      Visit External Site
     </a>
   </p>
 )}
 
-            {profile.publications && (
+  {profile.publications && (
   <div className="text-sm">
-    <strong>Publications:</strong>
-
-    <ul className="list-disc ml-5 mt-2">
-      {profile.publications
+    <strong>Publications:</strong>{" "}
+    {
+      profile.publications
         .split("\n")
         .filter((item: string) => item.trim() !== "")
-        .map((item: string, i: number) => (
-          <li key={i}>{item}</li>
-        ))}
-    </ul>
+        .length
+    } listed
+
+    <br />
+
+    <Link
+      href={`/profile/${profile.id}`}
+      className="inline-block mt-3 text-blue-600 underline"
+    >
+      View Full Profile
+    </Link>
   </div>
 )}
 
