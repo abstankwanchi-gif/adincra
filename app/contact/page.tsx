@@ -168,40 +168,73 @@ if (profileId) {
   value={adinkra_symbol}
   onChange={(e) => setAdinkraSymbol(e.target.value)}
 >
-  <option value="">Select Knowledge Domain</option>
+  <option value="">
+  Select Knowledge Domain
+</option>
 
-  <option value="Sankofa">Sankofa Domain</option>
+<option value="Sankofa">
+  Sankofa — Heritage & Historical Knowledge
+</option>
 
-  <option value="Akofena">Akofena Domain</option>
+<option value="Akofena">
+  Akofena — Governance & Public Affairs
+</option>
 
-  <option value="Nkyimu">Nkyimu Domain</option>
+<option value="Nkyimu">
+  Nkyimu — Medicine & Surgery
+</option>
 
-  <option value="Akoma">Akoma Domain</option>
+<option value="Akoma">
+  Akoma — Care, Healing & Human Services
+</option>
 
-  <option value="Nkonsonkonson">Nkonsonkonson Domain</option>
+<option value="Nkonsonkonson">
+  Nkonsonkonson — Human Connectedness & Society
+</option>
 
-  <option value="Dame-Dame">Dame-Dame Domain</option>
+<option value="Dame-Dame">
+  Dame-Dame — Mathematical & Computational Sciences
+</option>
 
-  <option value="Hwe Mu Dua">Hwe Mu Dua Domain</option>
+<option value="Hwe Mu Dua">
+  Hwe Mu Dua — Evaluation & Quantitative Sciences
+</option>
 
-  <option value="Donno">Donno Domain</option>
+<option value="Donno">
+  Donno — Information & Communication Sciences
+</option>
 
-  <option value="Nkyinkyim">Nkyinkyim Domain</option>
+<option value="Nkyinkyim">
+  Nkyinkyim — Innovation & Engineering
+</option>
 
-  <option value="Asase Ye Duru">Asase Ye Duru Domain</option>
+<option value="Asase Ye Duru">
+  Asase Ye Duru — Environment & Sustainability
+</option>
 
-  <option value="Mpatapo">Mpatapo Domain</option>
+<option value="Mpatapo">
+  Mpatapo — Peace, Security & Conflict Transformation
+</option>
 
-  <option value="Nyansapo">Nyansapo Domain</option>
+<option value="Nyansapo">
+  Nyansapo — Education & Knowledge Systems
+</option>
 
-  <option value="Nserewa">Nserewa Domain</option>
+<option value="Nserewa">
+  Nserewa — Business & Organizational Leadership
+</option>
 
-  <option value="Nsoromma">Nsoromma Domain</option>
+<option value="Nsoromma">
+  Nsoromma — Religion & Theology
+</option>
 
-  <option value="Adinkrahene">Adinkrahene Domain</option>
+<option value="Adinkrahene">
+  Adinkrahene — Interdisciplinary Research Leadership
+</option>
 
-  <option value="Ananse Ntontan">Ananse Ntontan Domain</option>
-</select>
+<option value="Ananse Ntontan">
+  Ananse Ntontan — Architecture
+</option> </select>
 
         <input
           placeholder="Institution"
