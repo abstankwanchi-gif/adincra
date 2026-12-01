@@ -146,14 +146,15 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
 
     <br />
 
-    <Link
-      href={`/profile/${profile.id}`}
-      className="inline-block mt-3 text-blue-600 underline"
-    >
-      View Full Profile
-    </Link>
   </div>
-)}
+)} 
+
+<Link
+  href={`/profile/${profile.id}`}
+  className="inline-block mt-3 text-blue-600 underline"
+>
+  View Full Profile
+</Link>
 
 {profile.website_url && (
   <p className="text-sm">

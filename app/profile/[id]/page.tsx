@@ -9,6 +9,24 @@ import { supabase } from "../../lib/supabaseClient";
 const [profile, setProfile] = useState<any>(null);
 const params = useParams();
 const id = params.id as string;
+const domainDescriptions: Record<string, string> = {
+  Sankofa: "Heritage & Historical Knowledge",
+  Akofena: "Governance & Public Affairs",
+  Nkyimu: "Medicine & Surgery",
+  Akoma: "Care, Healing & Human Services",
+  Nkonsonkonson: "Human Connectedness & Society",
+  "Dame-Dame": "Mathematical & Computational Sciences",
+  "Hwe Mu Dua": "Evaluation & Quantitative Sciences",
+  Donno: "Information & Communication Sciences",
+  Nkyinkyim: "Innovation & Engineering",
+  "Asase Ye Duru": "Environment & Sustainability",
+  Mpatapo: "Peace, Security & Conflict Transformation",
+  Nyansapo: "Education & Knowledge Systems",
+  Nserewa: "Business & Organizational Leadership",
+  Nsoromma: "Religion & Theology",
+  Adinkrahene: "Interdisciplinary Research Leadership",
+  "Ananse Ntontan": "Architecture",
+};
 
   useEffect(() => {
     loadProfile();
@@ -34,10 +52,20 @@ const id = params.id as string;
         {profile.name}
       </h1>
 
-      {profile.adinkra_symbol && (
-  <p className="text-yellow-600 font-semibold text-lg">
-    {profile.adinkra_symbol} Scholar
-  </p>
+     {profile.adinkra_symbol && (
+  <div className="mt-2">
+    <p className="text-yellow-700 font-semibold text-lg">
+      {profile.adinkra_symbol}
+    </p>
+
+    <p className="text-gray-600">
+      {
+        domainDescriptions[
+          profile.adinkra_symbol
+        ]
+      }
+    </p>
+  </div>
 )}
 
       <p>
