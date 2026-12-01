@@ -1,36 +1,84 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import AdinkraheneIcon from "./AdinkraheneIcon";
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <nav className="flex items-center justify-between py-4 border-b">
+    <nav className="border-b py-4">
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="flex items-center gap-2 cursor-pointer"
+        >
+          <AdinkraheneIcon />
+          <span className="font-bold text-base md:text-lg tracking-wide">
+            ADINCRA
+          </span>
+        </Link>
 
-      <Link href="/" className="flex items-center gap-2 cursor-pointer">
-        <AdinkraheneIcon />
-        <span className="font-bold text-base md:text-lg tracking-wide">
-          ADINCRA
-        </span>
-      </Link>
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex gap-4 text-sm font-semibold">
+          <Link href="/profiles">
+            <span>Directory</span>
+          </Link>
 
-      <div className="flex gap-4 text-sm font-semibold">
-        <Link href="/profiles">
-    <span>Directory</span>
-  </Link>
+          <Link href="/about">
+            <span>About</span>
+          </Link>
 
-  <Link href="/about">
-    <span>About</span>
-  </Link>
+          <Link href="/adinkra-taxonomy">
+            <span>Taxonomy</span>
+          </Link>
 
-  <Link href="/login">
-    <span>Sign In</span>
-  </Link>
+          <Link href="/login">
+            <span>Sign In</span>
+          </Link>
 
-  <Link href="/signup">
-    <span>Join</span>
-  </Link>
-</div>
+          <Link href="/signup">
+            <span>Join</span>
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="md:hidden px-3 py-2 border rounded"
+        >
+          ☰ Menu
+        </button>
+      </div>
+
+      {/* Mobile Navigation */}
+      {menuOpen && (
+        <div className="md:hidden flex flex-col gap-3 mt-4 text-sm font-semibold">
+          <Link href="/profiles" onClick={() => setMenuOpen(false)}>
+            Directory
+          </Link>
+
+          <Link href="/about" onClick={() => setMenuOpen(false)}>
+            About
+          </Link>
+
+          <Link
+            href="/adinkra-taxonomy"
+            onClick={() => setMenuOpen(false)}
+          >
+            Taxonomy
+          </Link>
+
+          <Link href="/login" onClick={() => setMenuOpen(false)}>
+            Sign In
+          </Link>
+
+          <Link href="/signup" onClick={() => setMenuOpen(false)}>
+            Join
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }
