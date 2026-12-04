@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "../../lib/supabaseClient";
@@ -47,8 +48,17 @@ const domainDescriptions: Record<string, string> = {
   }
 
   return (
-    
+
     <main className="max-w-5xl mx-auto px-6 py-8">
+      
+    <div className="mb-4">
+  <Link
+    href="/profiles"
+    className="inline-block text-yellow-700 hover:underline font-semibold"
+  >
+    ← Back to Directory
+  </Link>
+</div>
 
   <div className="bg-white border border-yellow-500 rounded-4xl shadow-sm p-5 mb-8 max-w-3xl">
   <h1 className="text-2xl font-normal">
@@ -80,6 +90,14 @@ const domainDescriptions: Record<string, string> = {
     </div>
 
   )}
+  
+  <Link
+  href="/contact"
+  className="inline-block mt-3 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
+>
+  Contact Scholar
+</Link>
+
 </div>
 
 </div>
@@ -125,5 +143,5 @@ const domainDescriptions: Record<string, string> = {
 )}
 
     </main>
-  );
+)
 }
