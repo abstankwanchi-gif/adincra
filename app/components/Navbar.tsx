@@ -15,13 +15,13 @@ export default function Navbar() {
           className="flex items-center gap-2 cursor-pointer"
         >
           <AdinkraheneIcon />
-          <span className="font-bold text-base md:text-lg tracking-wide">
+          <span className="font-bold text-base md:text-lg tracking-wide text-yellow-700">
             ADINCRA
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-4 text-sm font-semibold">
+        <div className="hidden md:flex gap-4 text-sm font-semibold text-yellow-700">
           <Link href="/profiles">
             <span>Directory</span>
           </Link>
@@ -46,7 +46,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden px-3 py-2 border rounded"
+          className="md:hidden px-3 py-2 border rounded text-yellow-700"
         >
           ☰ Menu
         </button>
@@ -54,7 +54,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-3 mt-4 text-sm font-semibold">
+        <div className="md:hidden flex flex-col gap-3 mt-4 text-sm font-semibold text-yellow-700">
           <Link href="/profiles" onClick={() => setMenuOpen(false)}>
             Directory
           </Link>

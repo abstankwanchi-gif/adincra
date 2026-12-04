@@ -50,45 +50,30 @@ const domainDescriptions: Record<string, string> = {
     
     <main className="max-w-5xl mx-auto px-6 py-8">
 
-  <div className="bg-white border rounded-xl shadow-sm p-4 mb-8">
-  <h1 className="text-1xl font-bold">
+  <div className="bg-white border border-yellow-500 rounded-4xl shadow-sm p-5 mb-8 max-w-3xl">
+  <h1 className="text-2xl font-normal">
     {profile.name}
   </h1>
 
   {profile.adinkra_symbol && (
-    <div className="mt-2">
-              
-        <div className="mb-4">
-
-  <span className="inline-block bg-yellow-100 text-yellow-800 border border-yellow-500 rounded-full px-4 py-2 font-semibold">
-
-    {profile.adinkra_symbol}
-
+    <div className="mt-2 text-sm">
+  <span className="font-bold text-yellow-700">
+    {profile.knowledge_domain}
   </span>
 
+  <span className="text-yellow-700 font-normal">
+    {" • "}
+    {domainDescriptions[profile.knowledge_domain]}
+  </span>
 </div>
-
-
-      <div className="text-gray-700 text-lg">
-  {
-    domainDescriptions[
-      profile.adinkra_symbol
-    ]
-  }
-</div>
-    </div>
   )}
 
   <div>
   {profile.scholar_stage && (
 
-    <div className="mt-6">
+    <div className="mt-2">
 
-      <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">
-        Scholar Stage
-      </div>
-
-      <span className="inline-block bg-green-100 text-green-800 border border-green-500 rounded-full px-4 py-2 font-semibold">
+<span className="text-sm text-green-700 font-semibold">
         {profile.scholar_stage}
       </span>
 
@@ -127,18 +112,17 @@ const domainDescriptions: Record<string, string> = {
       )}
       
       {profile.website_url && (
-        <div className="mt-8">
-          <strong>External Profile:</strong>{" "}
-          <a
-            href={profile.website_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 underline"
-          >
-            Visit External Site
-          </a>
-        </div>
-      )}
+  <div className="mt-6">
+    <a
+      href={profile.website_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-bold text-yellow-700 hover:underline"
+    >
+      External Profile
+    </a>
+  </div>
+)}
 
     </main>
   );

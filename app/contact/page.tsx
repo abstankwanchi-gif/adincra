@@ -36,7 +36,7 @@ async function loadExistingProfile() {
     setProfileId(profile.id);
     setName(profile.name || "");
     setField(profile.field || "");
-    setAdinkraSymbol(profile.adinkra_symbol || "");
+    setAdinkraSymbol(profile.knowledge_domain || profile.adinkra_symbol || "");
     setInstitution(profile.institution || "");
     setBio(profile.bio || "");
     setWebsiteUrl(profile.website_url || "");
@@ -102,6 +102,7 @@ if (profileId) {
       name,
       field,
       adinkra_symbol,
+      knowledge_domain: adinkra_symbol,
       institution,
       bio,
       website_url,
@@ -118,6 +119,7 @@ if (profileId) {
       name,
       field,
       adinkra_symbol,
+      knowledge_domain: adinkra_symbol,
       institution,
       bio,
       website_url,
