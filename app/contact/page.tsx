@@ -16,6 +16,10 @@ export default function ContactPage() {
   const [website_url, setWebsiteUrl] = useState("");
   const [publications, setPublications] = useState("");
   const [adinkra_symbol, setAdinkraSymbol] = useState("");
+  const [location, setLocation] = useState("");
+  const [homeland, setHomeland] = useState("");  
+  const [languages, setLanguages] = useState("");
+  const [scholar_quote, setScholarQuote] = useState("");
 
   useEffect(() => {
   loadExistingProfile();
@@ -33,15 +37,21 @@ async function loadExistingProfile() {
     .maybeSingle();
 
   if (profile) {
-    setProfileId(profile.id);
-    setName(profile.name || "");
-    setField(profile.field || "");
-    setAdinkraSymbol(profile.knowledge_domain || profile.adinkra_symbol || "");
-    setInstitution(profile.institution || "");
-    setBio(profile.bio || "");
-    setWebsiteUrl(profile.website_url || "");
-    setPublications(profile.publications || "");
-  }
+
+ setProfileId(profile.id);
+ setName(profile.name || "");
+ setField(profile.field || "");
+ setAdinkraSymbol(profile.knowledge_domain || profile.adinkra_symbol || "");
+ setInstitution(profile.institution || "");
+ setBio(profile.bio || "");
+ setWebsiteUrl(profile.website_url || "");
+ setPublications(profile.publications || "");
+ setLocation(profile.location || "");
+ setHomeland(profile.homeland || "");
+ setLanguages(profile.languages || "");
+ setScholarQuote(profile.scholar_quote || "");
+}
+
 }
 
   async function handleSubmit(e: any) {
@@ -99,15 +109,20 @@ if (profileId) {
   const result = await supabase
     .from("profiles")
     .update({
-      name,
-      field,
-      adinkra_symbol,
-      knowledge_domain: adinkra_symbol,
-      institution,
-      bio,
-      website_url,
-      publications,
-    })
+ name,
+ field,
+ adinkra_symbol,
+ knowledge_domain: adinkra_symbol,
+ institution,
+ bio,
+ website_url,
+ publications,
+ location,
+ homeland,
+ languages,
+ scholar_quote,
+
+})
     .eq("id", profileId);
 
   error = result.error;
@@ -115,17 +130,22 @@ if (profileId) {
   const result = await supabase
     .from("profiles")
     .insert({
-      owner_id: userId,
-      name,
-      field,
-      adinkra_symbol,
-      knowledge_domain: adinkra_symbol,
-      institution,
-      bio,
-      website_url,
-      publications,
-      status: "pending",
-    });
+
+ owner_id: userId,
+ name,
+ field,
+ adinkra_symbol,
+ knowledge_domain: adinkra_symbol,
+ institution,
+ bio,
+ website_url,
+ publications,
+ location,
+ homeland,
+ languages,
+ scholar_quote,
+ status: "pending",
+});
 
   error = result.error;
 }
@@ -159,7 +179,7 @@ if (profileId) {
         />
 
         <input
-          placeholder="Field of Research"
+          placeholder="Discipline / Field of Research"
           className="w-full border p-3 rounded"
           value={field}
           onChange={(e) => setField(e.target.value)}
@@ -238,12 +258,41 @@ if (profileId) {
   Ananse Ntontan — Architecture
 </option> </select>
 
-        <input
-          placeholder="Institution"
-          className="w-full border p-3 rounded"
-          value={institution}
-          onChange={(e) => setInstitution(e.target.value)}
-        />
+<input
+ placeholder="Institution"
+ className="w-full border p-3 rounded"
+ value={institution}
+ onChange={(e) => setInstitution(e.target.value)}
+
+ />
+<input
+ placeholder="Current Location (City, State/Province, Country)"
+ className="w-full border p-3 rounded"
+ value={location}
+ onChange={(e) => setLocation(e.target.value)}
+/>
+
+<input
+ placeholder="Homeland (Country of Origin)"
+ className="w-full border p-3 rounded"
+ value={homeland}
+ onChange={(e) => setHomeland(e.target.value)}
+/>
+
+<input
+ placeholder="Languages (e.g. English, French, Swahili)"
+ className="w-full border p-3 rounded"
+ value={languages}
+ onChange={(e) => setLanguages(e.target.value)}
+/>
+
+<textarea
+ placeholder="Favorite African proverb, quotation, or scholarly insight"
+ className="w-full border p-3 rounded"
+ value={scholar_quote}
+ onChange={(e) => setScholarQuote(e.target.value)}
+/>
+
         <input
   placeholder="Website, LinkedIn, Google Scholar, ORCID, GitHub..."
   className="w-full border p-3 rounded"

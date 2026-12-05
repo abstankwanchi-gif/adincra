@@ -129,9 +129,9 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
               <strong>Institution:</strong> {profile.institution}
             </p>
 
-            <p className="text-sm">
-              <strong>Bio:</strong> {profile.bio}
-            </p>
+            <p className="text-sm text-gray-600 line-clamp-3">
+  {profile.bio}
+</p>
 
             
   {profile.publications && (

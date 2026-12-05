@@ -60,7 +60,7 @@ const domainDescriptions: Record<string, string> = {
   </Link>
 </div>
 
-  <div className="bg-white border border-yellow-500 rounded-4xl shadow-sm p-5 mb-8 max-w-3xl">
+  <div className="bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3 mb-8 max-w-3xl">
   <h1 className="text-2xl font-normal">
     {profile.name}
   </h1>
@@ -81,7 +81,7 @@ const domainDescriptions: Record<string, string> = {
   <div>
   {profile.scholar_stage && (
 
-    <div className="mt-2">
+    <div className="mt-1">
 
 <span className="text-sm text-green-700 font-semibold">
         {profile.scholar_stage}
@@ -91,9 +91,17 @@ const domainDescriptions: Record<string, string> = {
 
   )}
   
+  {profile.field && (
+
+    <div className="mb-3">
+ <strong>Field:</strong> {profile.field}
+</div>
+
+  )}
+  
   <Link
   href="/contact"
-  className="inline-block mt-3 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
+  className="inline-block mt-2 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
 >
   Contact Scholar
 </Link>
@@ -102,33 +110,65 @@ const domainDescriptions: Record<string, string> = {
 
 </div>
      
-     <div className="mb-6">
-        <strong>Field:</strong> {profile.field}
-      </div>
-
-      <div className="mb-6">
-  <strong>Institution:</strong> {profile.institution}
+  <div className="mb-4">
+ <strong>Institution:</strong> {profile.institution}
 </div>
 
-      <div className="mb-6">
-        <strong>Bio:</strong> {profile.bio}
-      </div>
+{profile.location && (
+ <div className="mb-4">
+  <strong>Location:</strong> {profile.location}
+ </div>
+)}
 
-            {profile.publications && (
-        <div>
-          <strong>Publications</strong>
+{profile.homeland && (
+ <div className="mb-4">
+  <strong>Homeland:</strong> {profile.homeland}
+ </div>
+)}
 
-          <ul className="list-disc ml-6 mt-2">
-            {profile.publications
-              .split("\n")
-              .filter((item: string) => item.trim() !== "")
-              .map((item: string, i: number) => (
-                <li key={i}>{item}</li>
-              ))}
-          </ul>
-        </div>
-      )}
-      
+{profile.languages && (
+ <div className="mb-4">
+  <strong>Languages:</strong> {profile.languages}
+ </div>
+)}
+
+<div className="mb-6">
+ <strong>Bio:</strong> {profile.bio}
+</div>
+
+           
+           {profile.scholar_quote && (
+ <div className="mb-8 px-5 py-4 rounded-xl bg-yellow-50 border border-yellow-500">
+  <h3 className="font-semibold text-yellow-800 mb-2">
+   Scholar Inspiration
+  </h3>
+
+  <blockquote className="italic text-gray-700">
+   "{profile.scholar_quote}"
+  </blockquote>
+ </div>
+)}
+
+{profile.publications && (
+
+ <div className="mt-8">
+
+ <strong>Publications</strong>
+
+ <ul className="list-disc ml-6 mt-2">
+
+ {profile.publications
+ .split("\n")
+ .filter((item: string) => item.trim() !== "")
+ .map((item: string, i: number) => (
+ <li key={i}>{item}</li>
+ ))}
+
+ </ul>
+
+ </div>
+
+)}      
       {profile.website_url && (
   <div className="mt-6">
     <a
