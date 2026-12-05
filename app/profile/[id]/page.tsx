@@ -54,7 +54,7 @@ const domainDescriptions: Record<string, string> = {
     <div className="mb-4">
   <Link
     href="/profiles"
-    className="inline-block text-yellow-700 hover:underline font-semibold"
+    className="inline-block text-xl text-yellow-700 hover:underline font-semibold"
   >
     ← Back to Directory
   </Link>
