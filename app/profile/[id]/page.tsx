@@ -144,7 +144,7 @@ const domainDescriptions: Record<string, string> = {
   </h3>
 
   <blockquote className="italic text-gray-700">
-   "{profile.scholar_quote}"
+   {profile.scholar_quote}
   </blockquote>
  </div>
 )}
