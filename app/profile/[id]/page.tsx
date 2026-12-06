@@ -1,4 +1,27 @@
 "use client";
+/*
+ADINCRA PROFILE PAGE NOTES
+
+Current layout:
+- Identity card (left)
+- Scholar inspiration (right)
+- Affiliation/location line
+- Languages
+- Bio
+- Publications
+
+Recommendations for next week:
+- Convert Homeland from a free-text <input> to a <select>.
+- Populate the dropdown with all 54 African countries.
+- Use the same country names in the homelandFlags object.
+
+Future improvements:
+- Homeland flag icons
+- Adinkra avatars
+- ORCID badges
+- Multiple affiliations
+- Contact workflow
+*/
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -28,6 +51,36 @@ const domainDescriptions: Record<string, string> = {
   Adinkrahene: "Interdisciplinary Research Leadership",
   "Ananse Ntontan": "Architecture",
 };
+
+const homelandFlags: Record<string, string> = {
+  "Cameroon": "🇨🇲",
+  "Ghana": "🇬🇭",
+  "Nigeria": "🇳🇬",
+  "Kenya": "🇰🇪",
+  "South Africa": "🇿🇦",
+  "Ethiopia": "🇪🇹",
+  "Egypt": "🇪🇬",
+  "Senegal": "🇸🇳",
+  "Tanzania": "🇹🇿",
+  "Uganda": "🇺🇬",
+  "Rwanda": "🇷🇼",
+  "Botswana": "🇧🇼",
+  "Zimbabwe": "🇿🇼",
+  "Zambia": "🇿🇲",
+  "Namibia": "🇳🇦",
+  "Morocco": "🇲🇦",
+  "Algeria": "🇩🇿",
+  "Tunisia": "🇹🇳",
+  "Côte d'Ivoire": "🇨🇮",
+  "Liberia": "🇱🇷",
+  "Sierra Leone": "🇸🇱",
+  "Benin": "🇧🇯",
+  "Burkina Faso": "🇧🇫",
+  "Cape Verde": "🇨🇻",
+  "Malawi": "🇲🇼",
+  "Mozambique": "🇲🇿",
+};
+
 
   useEffect(() => {
     loadProfile();
@@ -60,10 +113,17 @@ const domainDescriptions: Record<string, string> = {
   </Link>
 </div>
 
-  <div className="bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3 mb-8 max-w-3xl">
+<div className="grid md:grid-cols-3 gap-6 mb-8">
+  <div className="md:col-span-2 bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3">
   <h1 className="text-2xl font-normal">
     {profile.name}
   </h1>
+  
+  {profile.homeland && homelandFlags[profile.homeland] && (
+  <div className="float-right text-6xl text-yellow-700">
+    {homelandFlags[profile.homeland]}
+  </div>
+)}
 
   {profile.adinkra_symbol && (
     <div className="mt-2 text-sm">
@@ -110,21 +170,37 @@ const domainDescriptions: Record<string, string> = {
 
 </div>
      
-  <div className="mb-4">
- <strong>Institution:</strong> {profile.institution}
+           {/*
+ORIGINAL STYLE
+
+<div className="mb-8 px-5 py-4 rounded-xl bg-yellow-50 border border-yellow-500">
+Used December 2026
+*/}
+
+{profile.scholar_quote && (
+ <div className="px-5 py-4 rounded-xl bg-white">
+  <h3 className="font-semibold text-lg text-yellow-700 mb-2">
+   Scholar Inspiration
+  </h3>
+
+  <blockquote className="italic text-gray-700">
+   {profile.scholar_quote}
+  </blockquote>
+ </div>
+)}
+
 </div>
 
-{profile.location && (
- <div className="mb-4">
-  <strong>Location:</strong> {profile.location}
- </div>
-)}
+<div className="mb-4">
+ <strong>{profile.institution}</strong>
 
-{profile.homeland && (
- <div className="mb-4">
-  <strong>Homeland:</strong> {profile.homeland}
- </div>
-)}
+ {profile.location && (
+  <span>
+   {" • "}
+   {profile.location}
+  </span>
+ )}
+</div>
 
 {profile.languages && (
  <div className="mb-4">
@@ -136,18 +212,6 @@ const domainDescriptions: Record<string, string> = {
  <strong>Bio:</strong> {profile.bio}
 </div>
 
-           
-           {profile.scholar_quote && (
- <div className="mb-8 px-5 py-4 rounded-xl bg-yellow-50 border border-yellow-500">
-  <h3 className="font-semibold text-yellow-800 mb-2">
-   Scholar Inspiration
-  </h3>
-
-  <blockquote className="italic text-gray-700">
-   {profile.scholar_quote}
-  </blockquote>
- </div>
-)}
 
 {profile.publications && (
 
