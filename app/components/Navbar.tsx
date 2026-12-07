@@ -54,7 +54,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-3 mt-4 text-sm font-semibold text-yellow-700">
+        <div className="md:hidden flex flex-col gap-3 mt-4 text-sm font-semibold text-yellow-600">
           <Link href="/profiles" onClick={() => setMenuOpen(false)}>
             Directory
           </Link>
