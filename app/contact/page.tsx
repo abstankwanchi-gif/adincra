@@ -166,13 +166,13 @@ if (profileId) {
                 <div className="min-h-screen flex items-center justify-center p-6">
       <form
         onSubmit={handleSubmit}
-        className="max-w-xl w-full space-y-4 border p-6 rounded-xl"
+        className="max-w-xl w-full space-y-4 border p-6 border-yellow-600 rounded-xl"
       >
         <h1 className="text-2xl font-bold">Complete Your Profile</h1>
 
         <input
           placeholder="Full Name"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 border-yellow-700 rounded"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -180,13 +180,13 @@ if (profileId) {
 
         <input
           placeholder="Discipline / Field of Research"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 border-yellow-700 rounded"
           value={field}
           onChange={(e) => setField(e.target.value)}
         />
 
         <select
-  className="w-full border p-3 rounded"
+  className="w-full border p-3 border-yellow-700 rounded"
   value={adinkra_symbol}
   onChange={(e) => setAdinkraSymbol(e.target.value)}
 >
@@ -260,62 +260,62 @@ if (profileId) {
 
 <input
  placeholder="Institution"
- className="w-full border p-3 rounded"
+ className="w-full border p-3 border-yellow-600 rounded"
  value={institution}
  onChange={(e) => setInstitution(e.target.value)}
 
  />
 <input
  placeholder="Current Location (City, State/Province, Country)"
- className="w-full border p-3 rounded"
+ className="w-full border p-3 border-yellow-600 rounded"
  value={location}
  onChange={(e) => setLocation(e.target.value)}
 />
 
 <input
  placeholder="Homeland (Country of Origin)"
- className="w-full border p-3 rounded"
+ className="w-full border p-3 border-yellow-700 rounded"
  value={homeland}
  onChange={(e) => setHomeland(e.target.value)}
 />
 
 <input
  placeholder="Languages (e.g. English, French, Swahili)"
- className="w-full border p-3 rounded"
+ className="w-full border p-3 border-yellow-700 rounded"
  value={languages}
  onChange={(e) => setLanguages(e.target.value)}
 />
 
 <textarea
  placeholder="Favorite African proverb, quotation, or scholarly insight"
- className="w-full border p-3 rounded"
+ className="w-full border p-3 border-yellow-700 rounded"
  value={scholar_quote}
  onChange={(e) => setScholarQuote(e.target.value)}
 />
 
         <input
   placeholder="Website, LinkedIn, Google Scholar, ORCID, GitHub..."
-  className="w-full border p-3 rounded"
+  className="w-full border p-3 border-yellow-700 rounded"
   value={website_url}
   onChange={(e) => setWebsiteUrl(e.target.value)}
 />
 
         <textarea
   placeholder="Publications (one per line)"
-  className="w-full border p-3 rounded"
+  className="w-full border p-3 border-yellow-700 rounded"
   value={publications}
   onChange={(e) => setPublications(e.target.value)}
 />
         <textarea
           placeholder="Short Bio"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 border-yellow-700 rounded"
           value={bio}
           onChange={(e) => setBio(e.target.value)}
         />
 
         <button
           type="submit"
-          className="bg-black text-white px-4 py-3 rounded w-full"
+          className="bg-yellow-600 text-white px-4 py-3 border p-3 border-yellow-700 rounded w-full"
           disabled={loading}
         >
           {loading ? "Saving..." : "Save Profile"}

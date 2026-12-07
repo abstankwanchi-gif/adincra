@@ -74,7 +74,7 @@ export default function LoginPage() {
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="border p-2 rounded"
+        className="border p-2 border-yellow-700 rounded"
       />
 
       <input
@@ -82,12 +82,12 @@ export default function LoginPage() {
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="border p-2 rounded"
+        className="border p-2 border-yellow-700 rounded"
       />
 
       <button
         onClick={handleLogin}
-        className="px-4 py-2 bg-black text-white rounded"
+        className="px-4 py-2 bg-yellow-600 text-white border-yellow-700 rounded"
       >
         Login
       </button>

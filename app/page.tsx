@@ -46,7 +46,7 @@ export default function HomePage() {
   className="text-center py-12 space-y-6"
 >
 
-  <h1 className="text-5xl font-bold tracking-wider">
+  <h1 className="text-5xl font-bold text-yellow-700 tracking-wider">
     ADINCRA
   </h1>
 
@@ -55,7 +55,7 @@ export default function HomePage() {
   </div>
 
   <p className="max-w-xl mx-auto text-gray-700">
-    African Diasporic and Interdisciplinary Network for Collaborative Research and Action — a platform connecting knowledge, community, and transformation.
+    African Directory for Interdisciplinary Networking and Collaborative Research and Action — a platform connecting knowledge, community, and transformation.
   </p>
 
   <Link href="/signup">
@@ -104,7 +104,7 @@ export default function HomePage() {
     <motion.div
       whileHover={{ scale: 1.05, y: -4 }}
       transition={{ type: "spring", stiffness: 200 }}
-      className="p-5 border rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-600 transition"
+      className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-700 transition"
     >
       <div className="flex justify-center mb-4">
         <NyansapoIcon />
@@ -120,7 +120,7 @@ export default function HomePage() {
     <motion.div
       whileHover={{ scale: 1.05, y: -4 }}
       transition={{ type: "spring", stiffness: 200 }}
-      className="p-5 border rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-600 transition"
+      className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-700 transition"
     >
       <div className="flex justify-center mb-4">
         <NyansapoIcon />
@@ -136,7 +136,7 @@ export default function HomePage() {
     <motion.div
       whileHover={{ scale: 1.05, y: -4 }}
       transition={{ type: "spring", stiffness: 200 }}
-      className="p-5 border rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-600 transition"
+      className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md hover:border-yellow-700 transition"
     >
       <div className="flex justify-center mb-4">
         <NyansapoIcon />
@@ -161,7 +161,7 @@ export default function HomePage() {
   className="text-center py-12 space-y-6"
 >
 
-  <h2 className="text-2xl font-semibold">
+  <h2 className="text-2xl text-yellow-700 font-semibold">
     Support ADINCRA
   </h2>
 
@@ -185,11 +185,11 @@ export default function HomePage() {
 
       {/* CONTACT PREVIEW */}
       <section className="max-w-xl mx-auto py-12 space-y-6">
-        <h2 className="text-2xl font-semibold text-center">Contact Us</h2>
+        <h2 className="text-2xl text-yellow-700 font-semibold text-center">Contact Us</h2>
         <form className="space-y-3">
-          <input className="w-full border p-2" placeholder="Name" />
-          <input className="w-full border p-2" placeholder="Email" />
-          <textarea className="w-full border p-2" placeholder="Message" />
+          <input className="w-full border border-yellow-600 p-2" placeholder="Name" />
+          <input className="w-full border border-yellow-600 p-2" placeholder="Email" />
+          <textarea className="w-full border border-yellow-600 p-2" placeholder="Message" />
           <motion.button
   whileHover={{ scale: 1.05, y: -4 }}
   whileTap={{ scale: 0.97 }}

@@ -35,7 +35,7 @@ export default function SignupPage() {
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="border p-2 w-full"
+        className="border p-2 w-full border-yellow-700"
       />
 
       <input
@@ -43,10 +43,10 @@ export default function SignupPage() {
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="border p-2 w-full"
+        className="border p-2 w-full border-yellow-700"
       />
 
-      <button className="bg-black text-white px-4 py-2">
+      <button className="bg-yellow-600 text-white px-4 py-2 border-yellow-700 rounded">
         Sign Up
       </button>
     </form>

@@ -17,11 +17,11 @@ export default function AboutPage() {
       <p>
         The platform connects scholars, professionals, and communities to
         foster interdisciplinary research and meaningful action across the
-        African Diaspora.
+        African continent and its Diaspora.
       </p>
 
       <p>
-        Guided by Adinkra philosophy, ADINCRA integrates knowledge, reflection,
+        Inspired by Adinkra symbology, ADINCRA integrates knowledge, reflection,
         and collaboration into a unified digital environment.
       </p>
 

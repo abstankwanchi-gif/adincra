@@ -147,7 +147,7 @@ export default function AdinkraTaxonomyPage() {
     <div className="max-w-6xl mx-auto px-6 py-10 space-y-12">
       {/* Hero Section */}
       <section>
-        <h1 className="text-4xl font-bold mb-4">
+        <h1 className="text-3xl font-bold mb-4">
           ADINCRA Taxonomy
         </h1>
 
@@ -252,7 +252,7 @@ export default function AdinkraTaxonomyPage() {
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6">
-  <div className="border rounded-lg p-4">
+  <div className="border border-yellow-600 rounded-lg p-4">
     <h3 className="font-semibold">
       Example Scholar
     </h3>
@@ -265,7 +265,7 @@ export default function AdinkraTaxonomyPage() {
     </p>
   </div>
 
-  <div className="border rounded-lg p-4">
+  <div className="border border-yellow-600 rounded-lg p-4">
     <h3 className="font-semibold">
       Example Researcher
     </h3>
@@ -279,7 +279,7 @@ export default function AdinkraTaxonomyPage() {
     </p>
   </div>
 
-  <div className="border rounded-lg p-4">
+  <div className="border border-yellow-600 rounded-lg p-4">
     <h3 className="font-semibold">
       Example Collaborator
     </h3>
@@ -309,7 +309,7 @@ export default function AdinkraTaxonomyPage() {
       </section>
 
       {/* Join */}
-      <section className="text-center border-t pt-10">
+      <section className="text-center border-t border-yellow-600 pt-10">
         <h2 className="text-2xl font-bold mb-4">
           Join ADINCRA
         </h2>

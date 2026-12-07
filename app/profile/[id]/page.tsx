@@ -113,7 +113,7 @@ const homelandFlags: Record<string, string> = {
   </Link>
 </div>
 
-<div className="grid md:grid-cols-3 gap-6 mb-8">
+<div className="grid md:grid-cols-3 gap-6 mb-8 items-start">
   <div className="md:col-span-2 bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3">
   <h1 className="text-2xl font-normal">
     {profile.name}
@@ -125,7 +125,7 @@ const homelandFlags: Record<string, string> = {
   </div>
 )}
 
-  {profile.adinkra_symbol && (
+  {profile.knowledge_domain && (
     <div className="mt-1 text-lg">
   <span className="font-bold text-yellow-600">
     {profile.knowledge_domain}
@@ -178,7 +178,7 @@ Used December 2026
 */}
 
 {profile.scholar_quote && (
- <div className="px-5 py-4 rounded-xl bg-white">
+ <div className="px-5 py-4 rounded-xl bg-white max-h-50 overflow-y-auto">
   <h3 className="font-semibold text-lg text-yellow-600 mb-2">
    Scholar Inspiration
   </h3>

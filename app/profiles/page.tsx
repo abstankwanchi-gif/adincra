@@ -55,14 +55,14 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
     placeholder="Search by name, field, or institution..."
     value={searchTerm}
     onChange={(e) => setSearchTerm(e.target.value)}
-    className="w-full max-w-md border p-2 rounded"
+    className="w-full max-w-md border p-2 border-yellow-600 rounded"
   />
 
   {/* 🎓 Field dropdown */}
   <select
     value={selectedField}
     onChange={(e) => setSelectedField(e.target.value)}
-    className="border p-2 rounded"
+    className="border p-2 border-yellow-600 rounded"
   >
     <option value="">All Fields</option>
     {fields.map((field, i) => (
@@ -76,7 +76,7 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
   <select
     value={selectedInstitution}
     onChange={(e) => setSelectedInstitution(e.target.value)}
-    className="border p-2 rounded"
+    className="border p-2 border-yellow-600 rounded"
   >
     <option value="">All Institutions</option>
     {institutions.map((inst, i) => (
@@ -115,7 +115,7 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
 
           <div
             key={index}
-            className="p-5 border rounded-2xl shadow-sm hover:shadow-md transition space-y-3"
+            className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md transition space-y-3"
           >
             <h2 className="text-xl font-semibold">
               {profile.name}
