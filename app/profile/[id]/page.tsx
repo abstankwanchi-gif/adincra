@@ -104,10 +104,10 @@ const homelandFlags: Record<string, string> = {
 
     <main className="max-w-5xl mx-auto px-6 py-8">
       
-    <div className="mb-4">
+    <div className="mb-3">
   <Link
     href="/profiles"
-    className="inline-block text-xl text-yellow-700 hover:underline font-semibold"
+    className="inline-block text-xl text-yellow-600 hover:underline font-semibold"
   >
     ← Back to Directory
   </Link>
@@ -120,18 +120,18 @@ const homelandFlags: Record<string, string> = {
   </h1>
   
   {profile.homeland && homelandFlags[profile.homeland] && (
-  <div className="float-right text-6xl text-yellow-700">
+  <div className="float-right text-6xl text-yellow-600">
     {homelandFlags[profile.homeland]}
   </div>
 )}
 
   {profile.adinkra_symbol && (
-    <div className="mt-2 text-sm">
-  <span className="font-bold text-yellow-700">
+    <div className="mt-1 text-lg">
+  <span className="font-bold text-yellow-600">
     {profile.knowledge_domain}
   </span>
 
-  <span className="text-yellow-700 font-normal">
+  <span className="text-yellow-600 font-normal">
     {" • "}
     {domainDescriptions[profile.knowledge_domain]}
   </span>
@@ -143,7 +143,7 @@ const homelandFlags: Record<string, string> = {
 
     <div className="mt-1">
 
-<span className="text-sm text-green-700 font-semibold">
+<span className="text-lg text-green-700 font-semibold">
         {profile.scholar_stage}
       </span>
 
@@ -161,7 +161,7 @@ const homelandFlags: Record<string, string> = {
   
   <Link
   href="/contact"
-  className="inline-block mt-2 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
+  className="inline-block mt-1 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
 >
   Contact Scholar
 </Link>
@@ -179,7 +179,7 @@ Used December 2026
 
 {profile.scholar_quote && (
  <div className="px-5 py-4 rounded-xl bg-white">
-  <h3 className="font-semibold text-lg text-yellow-700 mb-2">
+  <h3 className="font-semibold text-lg text-yellow-600 mb-2">
    Scholar Inspiration
   </h3>
 
@@ -239,7 +239,7 @@ Used December 2026
       href={profile.website_url}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-bold text-yellow-700 hover:underline"
+      className="font-bold text-yellow-600 hover:underline"
     >
       External Profile
     </a>

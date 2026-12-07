@@ -8,20 +8,20 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="border-b py-4">
+    <nav className="border-b border-yellow-700 py-4">
       <div className="flex items-center justify-between">
         <Link
           href="/"
           className="flex items-center gap-2 cursor-pointer"
         >
           <AdinkraheneIcon />
-          <span className="font-bold text-base md:text-lg tracking-wide text-yellow-700">
+          <span className="font-bold text-base md:text-2xl tracking-wide text-yellow-600">
             ADINCRA
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-4 text-sm font-semibold text-yellow-700">
+        <div className="hidden md:flex gap-4 text-lg font-semibold text-yellow-600">
           <Link href="/profiles">
             <span>Directory</span>
           </Link>
