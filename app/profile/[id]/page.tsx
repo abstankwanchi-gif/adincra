@@ -183,7 +183,7 @@ Used December 2026
    Scholar Inspiration
   </h3>
 
-  <blockquote className="italic text-gray-700">
+  <blockquote className="italic text-blue-700">
    {profile.scholar_quote}
   </blockquote>
  </div>
