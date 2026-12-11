@@ -9,7 +9,7 @@ export default function Navbar() {
 
   return (
     <nav className="border-b border-yellow-700 py-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pr-12">
         <Link
           href="/"
           className="flex items-center gap-2 cursor-pointer"

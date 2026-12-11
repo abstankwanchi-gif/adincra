@@ -102,7 +102,7 @@ const homelandFlags: Record<string, string> = {
 
   return (
 
-    <main className="max-w-5xl mx-auto px-6 py-8">
+    <main className="max-w-6xl mx-auto px-6 py-8">
       
     <div className="mb-3">
   <Link
@@ -114,7 +114,7 @@ const homelandFlags: Record<string, string> = {
 </div>
 
 <div className="grid md:grid-cols-3 gap-6 mb-8 items-start">
-  <div className="md:col-span-2 bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3">
+  <div className="md:col-span-2 max-w-2xl bg-white border border-yellow-500 rounded-4xl shadow-sm px-4 py-3">
   <h1 className="text-2xl font-normal">
     {profile.name}
   </h1>
