@@ -160,7 +160,7 @@ const homelandFlags: Record<string, string> = {
   )}
   
   <Link
-  href="/contact"
+  href={`/contact-scholar/${profile.id}`}
   className="inline-block mt-1 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-800"
 >
   Contact Scholar
