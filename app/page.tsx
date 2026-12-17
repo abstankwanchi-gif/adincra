@@ -3,6 +3,7 @@
 import AdinkraheneIcon from "./components/AdinkraheneIcon";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 const COLORS = {
   gold: "#C99700",
@@ -32,7 +33,69 @@ function SankofaIcon() {
 }
 
 export default function HomePage() {
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+
+  const [contactSending, setContactSending] = useState(false);
+  const [contactFeedback, setContactFeedback] = useState("");
+
+  async function handleContactSubmit(
+    e: React.FormEvent<HTMLFormElement>
+  ) {
+    e.preventDefault();
+
+    if (contactSending) return;
+
+    setContactSending(true);
+    setContactFeedback("");
+
+    const formData = new FormData(e.currentTarget);
+const website = String(formData.get("website") ?? "");
+
+    try {
+      const response = await fetch("/api/contact-us", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sender_name: contactName,
+          sender_email: contactEmail,
+          message: contactMessage,
+          website,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to send message."
+        );
+      }
+
+      setContactFeedback(
+        "Your message has been submitted successfully."
+      );
+
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+
+    } catch (error) {
+      setContactFeedback(
+        error instanceof Error
+          ? error.message
+          : "Message could not be sent. Please try again."
+      );
+    } finally {
+      setContactSending(false);
+    }
+  }
+
   return (
+
     <div className="p-6 space-y-12 bg-white min-h-screen text-black">
 
       {/* NAVBAR */}
@@ -46,7 +109,7 @@ export default function HomePage() {
   className="text-center py-12 space-y-6"
 >
 
-  <h1 className="text-5xl font-bold text-yellow-700 tracking-wider">
+  <h1 className="text-5xl font-bold text-yellow-600 tracking-wider">
     ADINCRA
   </h1>
 
@@ -161,7 +224,7 @@ export default function HomePage() {
   className="text-center py-12 space-y-6"
 >
 
-  <h2 className="text-2xl text-yellow-700 font-semibold">
+  <h2 className="text-2xl text-yellow-600 font-semibold">
     Support ADINCRA
   </h2>
 
@@ -169,7 +232,7 @@ export default function HomePage() {
     Join us as a donor, volunteer, or partner in building a global research network grounded in collaboration and knowledge.
   </p>
 
-  <Link href="/signup">
+  <Link href="/get-involved">
     <motion.button
       whileHover={{ scale: 1.05, y: -4 }}
       whileTap={{ scale: 0.97 }}
@@ -183,22 +246,93 @@ export default function HomePage() {
 </motion.section>
 
 
-      {/* CONTACT PREVIEW */}
-      <section className="max-w-xl mx-auto py-12 space-y-6">
-        <h2 className="text-2xl text-yellow-700 font-semibold text-center">Contact Us</h2>
-        <form className="space-y-3">
-          <input className="w-full border border-yellow-600 p-2" placeholder="Name" />
-          <input className="w-full border border-yellow-600 p-2" placeholder="Email" />
-          <textarea className="w-full border border-yellow-600 p-2" placeholder="Message" />
-          <motion.button
-  whileHover={{ scale: 1.05, y: -4 }}
-  whileTap={{ scale: 0.97 }}
-  className="px-6 py-2 rounded-xl text-white font-medium hover:opacity-90 transition"
-  style={{ backgroundColor: "#C99700" }}>
-            Send Message
-          </motion.button>
-        </form>
-      </section>
+        {/* CONTACT US */}
+<section className="max-w-xl mx-auto py-12 space-y-6">
+
+  <h2 className="text-2xl text-yellow-600 font-semibold text-center">
+    Contact Us
+  </h2>
+
+  <form
+    onSubmit={handleContactSubmit}
+    className="space-y-3"
+  >
+    {/* Honeypot field for spam detection */}
+<div
+  aria-hidden="true"
+  className="absolute -left-[9999px] top-auto"
+>
+  <label htmlFor="contact-us-website">
+    Leave this field empty
+  </label>
+
+  <input
+    id="contact-us-website"
+    type="text"
+    name="website"
+    tabIndex={-1}
+    autoComplete="off"
+    defaultValue=""
+  />
+</div>
+
+    <input
+      type="text"
+      required
+      maxLength={120}
+      value={contactName}
+      onChange={(e) => setContactName(e.target.value)}
+      className="w-full border border-yellow-600 p-2"
+      placeholder="Name"
+      aria-label="Your name"
+    />
+
+    <input
+      type="email"
+      required
+      maxLength={254}
+      value={contactEmail}
+      onChange={(e) => setContactEmail(e.target.value)}
+      className="w-full border border-yellow-600 p-2"
+      placeholder="Email"
+      aria-label="Your email address"
+    />
+
+    <textarea
+      required
+      rows={5}
+      maxLength={5000}
+      value={contactMessage}
+      onChange={(e) => setContactMessage(e.target.value)}
+      className="w-full border border-yellow-600 p-2"
+      placeholder="Message"
+      aria-label="Your message"
+    />
+
+    <motion.button
+      type="submit"
+      disabled={contactSending}
+      whileHover={{ scale: 1.05, y: -4 }}
+      whileTap={{ scale: 0.97 }}
+      className="px-6 py-2 rounded-xl text-white font-medium hover:opacity-90 transition disabled:opacity-50"
+      style={{ backgroundColor: "#C99700" }}
+    >
+      {contactSending ? "Sending..." : "Send Message"}
+    </motion.button>
+
+    {contactFeedback && (
+      <p
+        role="status"
+        aria-live="polite"
+        className="text-sm text-gray-700"
+      >
+        {contactFeedback}
+      </p>
+    )}
+
+  </form>
+
+</section>
 
     </div>
   );

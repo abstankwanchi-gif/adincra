@@ -1,5 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { checkRateLimit } from "../../lib/rateLimit";
+import { isIP } from "node:net";
+
 
 export const runtime = "nodejs";
 
@@ -31,13 +34,22 @@ export async function POST(req: Request) {
 
     const body = await req.json();
 
-    const {
-      scholar_profile_id,
-      sender_name,
-      sender_email,
-      subject,
-      message,
-    } = body ?? {};
+const {
+  scholar_profile_id,
+  sender_name,
+  sender_email,
+  subject,
+  message,
+  website,
+} = body ?? {};
+
+// Honeypot spam protection.
+if (typeof website !== "string" || website.trim() !== "") {
+  return NextResponse.json(
+    { error: "Submission could not be processed." },
+    { status: 400 }
+  );
+}
 
     // Validate the scholar profile ID.
     const profileId = Number(scholar_profile_id);
@@ -94,6 +106,57 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+const isVercel = process.env.VERCEL === "1";
+
+const requesterId = isVercel
+  ? req.headers.get("x-vercel-forwarded-for")?.trim()
+  : process.env.NODE_ENV === "development"
+    ? "local-development"
+    : null;
+
+// Reject missing or malformed production requester identifiers.
+const validRequester =
+  requesterId &&
+  (isVercel ? isIP(requesterId) !== 0 : true);
+
+if (!validRequester) {
+  console.error("Trusted requester identification unavailable or invalid.");
+
+  return NextResponse.json(
+    { error: "Messaging service is temporarily unavailable." },
+    { status: 503 }
+  );
+}
+
+try {
+  const rateLimit = await checkRateLimit(
+    "contact-scholar",
+    requesterId
+  );
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "You have submitted too many messages. Please try again later.",
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rateLimit.retryAfterSeconds),
+        },
+      }
+    );
+  }
+} catch (error) {
+  console.error("Contact Scholar rate limit error:", error);
+
+  return NextResponse.json(
+    { error: "Messaging service is temporarily unavailable." },
+    { status: 503 }
+  );
+}
 
     // Create a server-side Supabase client.
     const supabase = createClient(

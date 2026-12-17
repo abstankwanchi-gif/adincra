@@ -45,6 +45,9 @@ export default function ContactScholarPage() {
     setFeedback("");
     setSending(true);
 
+     const formData = new FormData(e.currentTarget);
+  const website = String(formData.get("website") ?? "");
+
     try {
       const response = await fetch("/api/contact-scholar", {
         method: "POST",
@@ -57,25 +60,51 @@ export default function ContactScholarPage() {
           sender_email: senderEmail,
           subject,
           message,
+          website,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Unable to send message.");
-      }
+if (!response.ok) {
+  const errorData = await response.json().catch(() => ({}));
 
-      setFeedback("Your message has been submitted successfully.");
+  // Handle expected submission rejections without throwing exceptions.
+if (response.status === 429 || response.status === 400) {
+  setFeedback(
+    response.status === 429
+      ? errorData.error ||
+          "You have submitted too many messages. Please try again later."
+      : "Your submission could not be processed. Please refresh the page and try again."
+  );
+  return;
+}
 
-      setSenderName("");
-      setSenderEmail("");
-      setSubject("");
-      setMessage("");
-    } catch {
-      setFeedback("Message could not be sent. Please try again.");
-    } finally {
-      setSending(false);
-    }
-  }
+  // Handle other unsuccessful responses.
+  throw new Error(
+    errorData.error ||
+      `Message submission failed (${response.status})`
+  );
+}
+
+// Successful submission.
+setFeedback("Your message has been submitted successfully.");
+
+setSenderName("");
+setSenderEmail("");
+setSubject("");
+setMessage("");
+
+} catch (error) {
+  console.error("Contact Scholar submission error:", error);
+
+  setFeedback(
+    error instanceof Error
+      ? error.message
+      : "Message could not be sent. Please try again."
+  );
+} finally {
+  setSending(false);
+}
+}
 
   if (loading) {
     return <p className="p-8">Loading scholar information...</p>;
@@ -107,6 +136,25 @@ export default function ContactScholarPage() {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+
+          {/* Honeypot field for automated spam detection */}
+<div
+  aria-hidden="true"
+  className="absolute -left-[9999px] top-auto"
+>
+  <label htmlFor="contact-website">
+    Leave this field empty
+  </label>
+
+  <input
+    id="contact-website"
+    type="text"
+    name="website"
+    tabIndex={-1}
+    autoComplete="off"
+    defaultValue=""
+  />
+</div>
 
           <div>
             <label className="block font-medium mb-1">
