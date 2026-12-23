@@ -65,11 +65,11 @@ export default function DashboardPage() {
     <p>No profile found. Please complete your profile.</p>
 
     <button
-      onClick={() => router.push("/contact")}
-      className="bg-black text-white px-4 py-2 rounded"
-    >
-      Create Profile
-    </button>
+  onClick={() => router.push("/contact")}
+  className="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded"
+>
+  Create Profile
+</button>
   </div>
 )}
 

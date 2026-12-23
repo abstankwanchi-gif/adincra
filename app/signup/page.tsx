@@ -13,12 +13,12 @@ export default function SignupPage() {
     e.preventDefault();
 
     const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: "https://adincra.app/auth/callback",
-      },
-    });
+  email,
+  password,
+  options: {
+    emailRedirectTo: `${window.location.origin}/auth/callback`,
+  },
+});
 
     if (error) {
       alert(error.message);
@@ -28,14 +28,18 @@ export default function SignupPage() {
   }
 
   return (
-    <form onSubmit={handleSignup} className="p-6 space-y-4">
-      <h1 className="text-2xl font-bold">Join ADINCRA</h1>
+    <div className="min-h-screen flex items-center justify-center px-4"> 
+    <form onSubmit={handleSignup}
+  className="w-full max-w-md mx-auto p-6 space-y-4"
+>
+
+      <h1 className="text-2xl font-bold text-gray-500 text-center">Join ADINCRA</h1>
 
       <input
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="border p-2 w-full border-yellow-700"
+        className="w-full rounded border border-yellow-600 p-3 text-base"
       />
 
       <input
@@ -46,9 +50,13 @@ export default function SignupPage() {
         className="border p-2 w-full border-yellow-700"
       />
 
-      <button className="bg-yellow-600 text-white px-4 py-2 border-yellow-700 rounded">
+      <button
+  type="submit"
+  className="w-full rounded bg-yellow-600 px-4 py-3 font-semibold text-white"
+>
         Sign Up
       </button>
-    </form>
+    </form> 
+    </div>
   );
 }

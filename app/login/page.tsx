@@ -53,8 +53,8 @@ export default function LoginPage() {
     }
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "http://localhost:3000/reset-password",
-    });
+  redirectTo: `${window.location.origin}/reset-password`,
+});
 
     if (error) {
       alert(error.message);
@@ -64,8 +64,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center space-y-4">
-      <h1 className="text-2xl font-bold">
+    <div className="min-h-screen flex flex-col items-center justify-center space-y-4 px-4">
+      <div className="w-full max-w-md space-y-4 p-6">
+      <h1 className="text-2xl text-gray-500 font-bold text-center">
         Login to ADINCRA
       </h1>
 
@@ -74,7 +75,7 @@ export default function LoginPage() {
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="border p-2 border-yellow-700 rounded"
+        className="w-full rounded border border-yellow-600 p-3 text-base"
       />
 
       <input
@@ -82,22 +83,23 @@ export default function LoginPage() {
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="border p-2 border-yellow-700 rounded"
+        className="w-full rounded border border-yellow-600 p-3 text-base"
       />
 
       <button
         onClick={handleLogin}
-        className="px-4 py-2 bg-yellow-600 text-white border-yellow-700 rounded"
+        className="w-full rounded bg-yellow-600 px-4 py-3 font-semibold text-white"
       >
         Login
       </button>
 
       <button
         onClick={handleForgotPassword}
-        className="text-sm text-blue-600 hover:underline"
+        className="block mx-auto text-sm text-blue-600 hover:underline"
       >
         Forgot Password?
       </button>
+    </div>
     </div>
   );
 }

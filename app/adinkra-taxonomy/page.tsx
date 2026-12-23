@@ -117,31 +117,37 @@ export default function AdinkraTaxonomyPage() {
 
   const scholarStages = [
   {
-    stage: "Aya Research Apprentice",
+    stage: "Dwennimmen Research Apprentice",
     description:
-      "Undergraduate and early-stage researchers",
+      "Undergraduate students and beginning researchers",
   },
   {
-    stage: "Nea Onnim Research Fellow",
+    stage: "Wawa Aba Research Fellow",
     description:
-      "Masters and doctoral trainees",
+      "Master's and doctoral researchers in training",
   },
   {
-    stage: "Nyansapo Scholar",
+    stage: "Nea Onnim Emerging Scholar",
     description:
-      "Established researchers",
+      "Newly qualified doctoral researchers, postdoctoral fellows, and early-career independent scholars",
   },
   {
-    stage: "Adinkrahene Scholar",
+    stage: "Nyansapo Established Scholar",
     description:
-      "Senior scholars and academic leaders",
+      "Researchers with demonstrated independent scholarly contributions",
   },
   {
-    stage: "Boa Me Collaborator",
+    stage: "Adinkrahene Distinguished Scholar",
     description:
-      "Practitioners, policy partners, industry collaborators",
+      "Senior scholars, distinguished researchers, and academic leaders",
+  },
+  {
+    stage: "Boa Me Research Collaborator",
+    description:
+      "Practitioners, policy partners, industry collaborators, and community knowledge contributors",
   },
 ];
+
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10 space-y-12">
@@ -261,7 +267,7 @@ export default function AdinkraTaxonomyPage() {
     </p>
     <p>
       Scholar Stage:
-      Nyansapo Scholar
+      Nyansapo Established Scholar
     </p>
   </div>
 
@@ -275,7 +281,7 @@ export default function AdinkraTaxonomyPage() {
     </p>
     <p>
       Scholar Stage:
-      Aya Research Apprentice
+      Dwennimmen Research Apprentice
     </p>
   </div>
 
@@ -289,7 +295,7 @@ export default function AdinkraTaxonomyPage() {
     </p>
     <p>
       Scholar Stage:
-      Boa Me Collaborator
+      Boa Me Research Collaborator
     </p>
   </div>
 </div>
