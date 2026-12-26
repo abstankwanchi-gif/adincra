@@ -54,7 +54,7 @@ export default function DashboardPage() {
 
       <button
         onClick={handleLogout}
-        className="bg-red-600 text-white px-4 py-2 rounded"
+        className="bg-yellow-600 text-white px-4 py-2 rounded"
       >
         Logout
       </button>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
 
         <button
           onClick={() => router.push("/contact")}
-          className="mt-3 bg-black text-white px-4 py-2 rounded"
+          className="mt-3 bg-yellow-600 text-white px-4 py-2 rounded"
         >
           Edit Profile
         </button>

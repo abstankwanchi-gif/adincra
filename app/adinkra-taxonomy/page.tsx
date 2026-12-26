@@ -137,7 +137,7 @@ export default function AdinkraTaxonomyPage() {
       "Researchers with demonstrated independent scholarly contributions",
   },
   {
-    stage: "Adinkrahene Distinguished Scholar",
+    stage: "Adinkrahene Distinguished Scientist",
     description:
       "Senior scholars, distinguished researchers, and academic leaders",
   },

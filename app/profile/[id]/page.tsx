@@ -217,7 +217,7 @@ Used December 2026
 
  <div className="mt-8">
 
- <strong>Publications</strong>
+ <strong>Selected Works</strong>
 
  <ul className="list-disc ml-6 mt-2">
 

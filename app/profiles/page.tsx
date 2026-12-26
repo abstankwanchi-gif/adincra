@@ -113,63 +113,54 @@ const institutions = [...new Set(profiles.map((p: any) => p.institution))];
   })
   .map((profile: any, index: number) => (
 
-          <div
-            key={index}
-            className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md transition space-y-3"
-          >
-            <h2 className="text-xl font-semibold">
-              {profile.name}
-            </h2>
+        <div
+  key={index}
+  className="p-5 border border-yellow-600 rounded-2xl shadow-sm hover:shadow-md transition space-y-3"
+>
+  <h2 className="text-xl font-semibold">
+    {profile.name}
+  </h2>
 
-            <p className="text-sm text-gray-600">
-              {profile.field}
-            </p>
+  <p className="text-sm text-gray-600">
+    {profile.field}
+  </p>
 
-            <p className="text-sm">
-              <strong>Institution:</strong> {profile.institution}
-            </p>
+  <p className="text-sm">
+    <strong>Knowledge Domain:</strong>{" "}
+    {profile.knowledge_domain ||
+      profile.adinkra_symbol ||
+      "Not assigned"}
+  </p>
 
-            <p className="text-sm text-gray-600 line-clamp-3">
-  {profile.bio}
-</p>
+  {profile.scholar_stage && (
+    <p className="text-sm">
+      <strong>Scholar Development Stage:</strong>{" "}
+      {profile.scholar_stage}
+    </p>
+  )}
 
-            
+  <p className="text-sm">
+    <strong>Institution:</strong> {profile.institution}
+  </p>
+
   {profile.publications && (
-  <div className="text-sm">
-    <strong>Publications:</strong>{" "}
-    {
-      profile.publications
-        .split("\n")
-        .filter((item: string) => item.trim() !== "")
-        .length
-    } listed
-
-    <br />
-
-  </div>
+    <div className="text-sm">
+      <strong>Selected Works:</strong>{" "}
+      {
+        profile.publications
+          .split("\n")
+          .filter((item: string) => item.trim() !== "")
+          .length
+      } listed
+    </div>
 )} 
 
 <Link
   href={`/profile/${profile.id}`}
-  className="inline-block mt-3 text-blue-600 underline"
+  className="inline-block mt-3 bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
 >
   View Full Profile
 </Link>
-
-{profile.website_url && (
-  <p className="text-sm">
-    <strong>External Profile:</strong>{" "}
-    <a
-      href={profile.website_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-600 underline"
-    >
-      Visit External Site
-    </a>
-  </p>
-)}
-
           </div>
         ))}
 

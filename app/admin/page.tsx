@@ -4,8 +4,22 @@ import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useRouter } from "next/navigation";
 
+const SCHOLAR_STAGES = [
+  "Dwennimmen Research Apprentice",
+  "Wawa Aba Research Fellow",
+  "Nea Onnim Emerging Scholar",
+  "Nyansapo Established Scholar",
+  "Adinkrahene Distinguished Scientist",
+  "Boa Me Research Collaborator",
+] as const;
+
 export default function AdminPage() {
   const [profiles, setProfiles] = useState<any[]>([]);
+
+  const [selectedStages, setSelectedStages] = useState<
+    Record<number, string>
+  >({});
+
   const router = useRouter();
 
   useEffect(() => {
@@ -13,19 +27,42 @@ export default function AdminPage() {
 }, []);
 
 async function getPendingProfiles() {
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("status", "pending");
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-  if (error) {
-    console.error(error);
-  } else {
-    console.log("Pending profiles:", data);
-    setProfiles(data);
+  const token = sessionData.session?.access_token;
+
+  if (sessionError || !token) {
+    console.error("Administrator session unavailable.");
+    alert("Your session has expired. Please log in again.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin/profiles", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Profile retrieval failed:", result.error);
+      alert(result.error || "Unable to load scholar profiles.");
+      return;
+    }
+
+    setProfiles(result.profiles || []);
+  } catch (error) {
+    console.error("Error retrieving scholar profiles:", error);
+    alert("Unable to connect to the moderation service.");
   }
 }
-  async function checkUser() {
+
+async function checkUser() {
   const { data: userData } = await supabase.auth.getUser();
 
   // ✅ Step 1: Not logged in
@@ -57,64 +94,126 @@ async function getPendingProfiles() {
   // ✅ Step 4: If admin, load data
   getPendingProfiles();
 }
+async function saveScholarStage(id: number) {
+  const selectedStage = selectedStages[id];
 
-  async function approveProfile(id: number) {
-  console.log("Attempting to approve ID:", id);
+  if (
+    !selectedStage ||
+    !SCHOLAR_STAGES.some((stage) => stage === selectedStage)
+  ) {
+    alert("Please select a valid scholar development stage.");
+    return;
+  }
 
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({ status: "approved" })
-    .eq("id", id)
-    .select();  // ✅ IMPORTANT ADD
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-  console.log("Update result:", data);
-  console.log("Update error:", error);
+  const token = sessionData.session?.access_token;
 
-  if (error) {
-    alert("Error approving profile");
-  } else if (!data || data.length === 0) {
-    alert("No rows updated—check ID!");
-  } else {
-    alert("Profile approved!");
-    getPendingProfiles();
+  if (sessionError || !token) {
+    alert("Your session has expired. Please log in again.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin/profiles", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action: "save_stage",
+        profileId: id,
+        scholarStage: selectedStage,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.error || "Unable to save scholar stage.");
+      return;
+    }
+
+    alert("Scholar development stage saved successfully!");
+
+    await getPendingProfiles();
+  } catch (error) {
+    console.error("Save stage request failed:", error);
+    alert("Unable to connect to the moderation service.");
   }
 }
 
-  async function rejectProfile(id: number) {
-  console.log("Rejecting ID:", id);
+async function performModerationAction(
+  action: "approve" | "reject" | "delete" | "return_to_pending",
+  profileId: number
+) {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({ status: "rejected" })
-    .eq("id", id);
+  const token = sessionData.session?.access_token;
 
-  if (error) {
-    console.error(error);
-    alert("Error rejecting profile");
-  } else {
-    alert("Profile rejected");
-    getPendingProfiles();
+  if (sessionError || !token) {
+    alert("Your session has expired. Please log in again.");
+    return;
   }
+
+  try {
+    const response = await fetch("/api/admin/profiles", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action,
+        profileId,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.error || "Moderation action failed.");
+      return;
+    }
+
+    alert(`Profile ${action} action completed successfully.`);
+
+    await getPendingProfiles();
+  } catch (error) {
+    console.error("Moderation request failed:", error);
+    alert("Unable to connect to the moderation service.");
+  }
+}
+
+async function approveProfile(id: number) {
+  await performModerationAction("approve", id);
+}
+
+async function rejectProfile(id: number) {
+  await performModerationAction("reject", id);
+}
+
+async function returnProfileToPending(id: number) {
+  const confirmed = window.confirm(
+    "Return this approved scholar profile to pending review?"
+  );
+
+  if (!confirmed) return;
+
+  await performModerationAction("return_to_pending", id);
 }
 
 async function deleteProfile(id: number) {
-  console.log("Deleting ID:", id);
+  const confirmed = window.confirm(
+    "Are you sure you want to permanently delete this scholar profile?"
+  );
 
-  const confirmDelete = confirm("Are you sure you want to delete this profile?");
-  if (!confirmDelete) return;
+  if (!confirmed) return;
 
-  const { error } = await supabase
-    .from("profiles")
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    console.error(error);
-    alert("Error deleting profile");
-  } else {
-    alert("Profile deleted successfully");
-    getPendingProfiles(); // refresh list
-  }
+  await performModerationAction("delete", id);
 }
 
 async function handleLogout() {
@@ -135,7 +234,7 @@ return (
     <div className="flex justify-end">
   <button
     onClick={handleLogout}
-    className="px-4 py-2 bg-black text-white rounded"
+    className="px-4 py-2 bg-yellow-600 text-white rounded"
   >
     Logout
   </button>
@@ -162,50 +261,119 @@ return (
           return (
             <div
               key={`${profile.id}-${Math.random()}`}
-              className="p-5 border rounded-xl shadow-sm space-y-3"
+              className="p-5 border border-yellow-600 rounded-xl shadow-sm space-y-3"
             >
               <h2 className="text-lg font-semibold">
                 {profile.name}
               </h2>
+<p>
+  <strong>Field:</strong> {profile.field}
+</p>
 
-              <p>
-                <strong>Field:</strong> {profile.field}
-              </p>
+<p>
+  <strong>Knowledge Domain:</strong>{" "}
+  {profile.knowledge_domain ||
+    profile.adinkra_symbol ||
+    "Not assigned"}
+</p>
 
-              <p>
-                <strong>Institution:</strong> {profile.institution}
-              </p>
+<p>
+  <strong>Institution:</strong> {profile.institution}
+</p>
 
-              <p>
-                <strong>Bio:</strong> {profile.bio}
-              </p>
+<p>
+  <strong>Bio:</strong> {profile.bio}
+</p>
 
-              <div className="flex gap-3 mt-3">
+{/* Scholar Development Stage */}
+<div className="mt-4 space-y-2">
+  <label
+    htmlFor={`scholar-stage-${profile.id}`}
+    className="block font-semibold"
+  >
+    Scholar Development Stage
+  </label>
+
+  <select
+    id={`scholar-stage-${profile.id}`}
+    value={selectedStages[profile.id] ?? profile.scholar_stage ?? ""}
+    onChange={(e) =>
+      setSelectedStages((previous) => ({
+        ...previous,
+        [profile.id]: e.target.value,
+      }))
+    }
+    className="w-full border border-yellow-600 rounded-lg px-3 py-2 bg-white text-black"
+  >
+    <option value="">Select development stage</option>
+
+    {profile.scholar_stage &&
+      !SCHOLAR_STAGES.some(
+        (stage) => stage === profile.scholar_stage
+      ) && (
+        <option value={profile.scholar_stage} disabled>
+          {profile.scholar_stage} (previous classification)
+        </option>
+      )}
+
+    {SCHOLAR_STAGES.map((stage) => (
+      <option key={stage} value={stage}>
+        {stage}
+      </option>
+    ))}
+  </select>
 
   <button
-    onClick={() => approveProfile(profile.id)}
-    className="px-4 py-2 rounded-lg text-white"
-    style={{ backgroundColor: "#2FAF5A" }}
+    type="button"
+    onClick={() => saveScholarStage(profile.id)}
+    className="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg"
   >
-    Approve
+    Save Stage
   </button>
+</div>
 
+<div className="flex gap-3 mt-3">
+
+  {profile.status === "pending" && (
+  <>
+    <button
+      type="button"
+      onClick={() => approveProfile(profile.id)}
+      className="px-4 py-2 rounded-lg text-white"
+      style={{ backgroundColor: "#2FAF5A" }}
+    >
+      Approve
+    </button>
+
+    <button
+      type="button"
+      onClick={() => rejectProfile(profile.id)}
+      className="px-4 py-2 rounded-lg text-white"
+      style={{ backgroundColor: "#D64545" }}
+    >
+      Reject
+    </button>
+  </>
+)}
+
+{profile.status === "approved" && (
   <button
-    onClick={() => rejectProfile(profile.id)}
-    className="px-4 py-2 rounded-lg text-white"
-    style={{ backgroundColor: "#D64545" }}
-  >
-    Reject
-  </button>
+  type="button"
+  onClick={() => returnProfileToPending(profile.id)}
+  className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white"
+>
+  Return to Pending
+</button>
+)}
 
-  <button
-    onClick={() => deleteProfile(profile.id)}
-    className="px-4 py-2 rounded-lg text-white"
-    style={{ backgroundColor: "#555555" }}
-  >
-    Delete
-  </button>
-
+<button
+  type="button"
+  onClick={() => deleteProfile(profile.id)}
+  className="px-4 py-2 rounded-lg text-white"
+  style={{ backgroundColor: "#555555" }}
+>
+  Delete
+</button>
 </div>
             </div>
           );

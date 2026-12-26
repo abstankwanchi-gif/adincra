@@ -107,7 +107,8 @@ if (profileId) {
  scholar_quote,
 
 })
-    .eq("id", profileId);
+    .eq("id", profileId)
+.eq("owner_id", userId);
 
   error = result.error;
 } else {
@@ -154,13 +155,25 @@ if (profileId) {
       >
         <h1 className="text-2xl font-bold">Complete Your Profile</h1>
 
-        <input
-          placeholder="Full Name"
-          className="w-full border p-3 border-yellow-700 rounded"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
+        <div>
+  <input
+    placeholder="Full Name, Highest Degree (e.g., Ama Mensah, PhD)"
+    className="w-full border p-3 border-yellow-700 rounded"
+    value={name}
+    onChange={(e) => setName(e.target.value)}
+    aria-label="Full name and highest earned degree"
+    aria-describedby="name-help"
+    required
+  />
+
+  <p
+    id="name-help"
+    className="text-xs text-gray-600 mt-1"
+  >
+    Please include your highest earned degree or professional
+    credential after your name, if applicable.
+  </p>
+</div>
 
         <input
           placeholder="Discipline / Field of Research"
